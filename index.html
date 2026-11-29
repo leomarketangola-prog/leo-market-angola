@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -7,164 +6,85 @@
 <title>Léo Market Angola</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#20242b}
-header{background:#087b45;color:white;padding:20px}
-.logo{font-size:23px;font-weight:bold}
-header p{margin-bottom:0}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;font-size:14px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b}
+header{background:#111;padding:20px;text-align:center;color:white}
+header h1{margin:0;color:#ff8c00}
+header p{margin:5px 0 0}
 .search{padding:15px}
-.search input{width:100%;padding:15px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.hero{margin:15px;background:linear-gradient(135deg,#087b45,#075c35);color:white;padding:30px 22px;border-radius:16px}
-.hero h1{font-size:29px}
-.hero p{line-height:1.6}
-button{cursor:pointer}
-.hero button,.main-btn{background:#ffd43b;color:#20242b;border:0;padding:13px 20px;border-radius:8px;font-weight:bold}
-section{padding:15px}
-h2{font-size:21px}
-.categories{display:flex;gap:10px;overflow-x:auto}
-.category{background:white;padding:16px;border-radius:12px;min-width:110px;text-align:center;box-shadow:0 2px 8px #00000008}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #0000000b}
-.photo{background:#e5eee9;height:110px;display:flex;align-items:center;justify-content:center;font-size:43px;border-radius:8px}
-.product h3{font-size:15px}
-.price{color:#087b45;font-weight:bold}
-.product button{width:100%;padding:11px;background:#087b45;color:white;border:0;border-radius:7px}
-.info{background:white;border-radius:13px;padding:20px;margin:15px 0}
-.info p{line-height:1.6}
-.yellow{background:#fff4c2}
-footer{background:#20242b;color:white;text-align:center;padding:25px;margin-top:25px}
-small{color:#777}
-@media(min-width:700px){
- .products{grid-template-columns:repeat(4,1fr)}
- .hero{padding:55px}
- .hero h1{font-size:38px}
-}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.hero{margin:15px;background:#ff8c00;color:white;padding:25px 20px;border-radius:15px}
+.hero h1{font-size:26px;margin:0}
+.hero p{line-height:1.5}
+.hero a{background:#fff;color:#111;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px}
+h2{padding:0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:0 15px 15px}
+.card{background:white;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:140px;object-fit:cover}
+.card h3{margin:10px 0 5px;font-size:16px}
+.card p{color:#ff8c00;font-weight:bold;font-size:18px;margin:5px}
+.card a{background:#25D366;color:white;padding:10px;display:block;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold}
+.afiliado{margin:15px;background:#111;color:white;padding:25px;border-radius:15px;text-align:center}
+.afiliado a{background:#ff8c00;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🇦🇴 LÉO MARKET ANGOLA</div>
-<p>O mercado de todos os angolanos!</p>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#categorias">Categorias</a>
-<a href="#produtos">Produtos</a>
-<a href="#vendedores">Vendedores</a>
-<a href="#afiliados">Afiliados</a>
-</nav>
+<h1>🦁 LÉO MARKET</h1>
+<p>Marketplace de Angola com vendedores e afiliados</p>
+<p>Entregando em Luanda, Angola</p>
 </header>
 
 <div class="search">
-<input id="search" type="text"
-placeholder="🔎 Pesquisar produtos..."
-oninput="pesquisar()">
+<input placeholder="O que procuras hoje? Ex: Fone, Lancheira...">
 </div>
 
-<div class="hero" id="inicio">
-<h1>Bem-vindo ao Léo Market!</h1>
-<p>Compra, vende e cresce connosco. Descobre produtos, encontra vendedores e faz parte do novo mercado digital de Angola.</p>
-<button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">
-Explorar produtos
-</button>
+<div class="hero">
+<h1>Tudo para Luanda num só lugar</h1>
+<p>Compra rápido, paga no WhatsApp e recebe em casa. Sem complicação.</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Ola%20Leo%20Market,%20quero%20comprar">Comprar Agora</a>
 </div>
 
-<section id="categorias">
-<h2>Comprar por categorias</h2>
-<div class="categories">
-<div class="category">📱<br>Telefones</div>
-<div class="category">👕<br>Moda</div>
-<div class="category">💻<br>Informática</div>
-<div class="category">🏠<br>Casa</div>
-<div class="category">🚗<br>Automóveis</div>
-<div class="category">👟<br>Calçados</div>
-</div>
-</section>
+<h2>Produtos em Destaque 🔥</h2>
+<div class="grid">
 
-<section id="produtos">
-<h2>Produtos em destaque</h2>
-<div class="products" id="lista">
-
-<div class="product">
-<div class="photo">📱</div>
-<h3>Smartphones</h3>
-<p class="price">Preço sob consulta</p>
-<button onclick="interesse('Smartphones')">Tenho interesse</button>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+<h3>Fone Bluetooth</h3>
+<p>12.500 Kz</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a>
 </div>
 
-<div class="product">
-<div class="photo">👟</div>
-<h3>Calçados</h3>
-<p class="price">Preço sob consulta</p>
-<button onclick="interesse('Calçados')">Tenho interesse</button>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=500">
+<h3>Lancheira Térmica</h3>
+<p>15.000 Kz</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Quero%20a%20Lancheira%2015.000Kz">Comprar</a>
 </div>
 
-<div class="product">
-<div class="photo">💻</div>
-<h3>Computadores</h3>
-<p class="price">Preço sob consulta</p>
-<button onclick="interesse('Computadores')">Tenho interesse</button>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+<h3>Ténis Sport</h3>
+<p>25.000 Kz</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a>
 </div>
 
-<div class="product">
-<div class="photo">⌚</div>
-<h3>Relógios</h3>
-<p class="price">Preço sob consulta</p>
-<button onclick="interesse('Relógios')">Tenho interesse</button>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
+<h3>Relógio Smart</h3>
+<p>22.000 Kz</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a>
 </div>
 
 </div>
-</section>
 
-<section id="vendedores">
-<div class="info">
-<h2>🏪 Queres vender connosco?</h2>
-<p>Junta-te ao Léo Market Angola e apresenta os teus produtos a clientes de todo o país.</p>
-<button class="main-btn" onclick="cadastro('vendedor')">Quero ser vendedor</button>
+<div class="afiliado">
+<h2>Queres ganhar dinheiro?</h2>
+<p>Vende os produtos do Léo Market e ganha comissão em cada venda. Sem investir nada.</p>
+<a href="https://wa.me/244XXXXXXXXX?text=Quero%20ser%20Afiliado%20do%20Leo%20Market">Quero ser Afiliado</a>
 </div>
-</section>
 
-<section id="afiliados">
-<div class="info yellow">
-<h2>🤝 Torna-te nosso afiliado!</h2>
-<p>Participa no nosso programa de afiliados e divulga produtos do marketplace.</p>
-<button class="main-btn" onclick="cadastro('afiliado')">Quero ser afiliado</button>
-</div>
-</section>
-
-<section>
-<div class="info">
-<h2>Sobre o Léo Market Angola</h2>
-<p>Uma plataforma digital criada para aproximar compradores, vendedores e afiliados em Angola.</p>
-<p><strong>Comprar • Vender • Crescer</strong></p>
-</div>
-</section>
-
-<footer>
-<strong>LÉO MARKET ANGOLA 🇦🇴</strong>
-<p>Administrador principal: Leo Da Judeia</p>
-<p>Comprar • Vender • Crescer</p>
-<p>© 2026 - Todos os direitos reservados</p>
-<small>Plataforma em desenvolvimento.</small>
-</footer>
-
-<script>
-function pesquisar(){
- let termo=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".product").forEach(p=>{
-  p.style.display=p.innerText.toLowerCase().includes(termo)?"block":"none";
- });
-}
-
-function interesse(produto){
- alert("Obrigado pelo interesse em "+produto+"! O contacto com vendedores será disponibilizado na próxima fase.");
-}
-
-function cadastro(tipo){
- alert("O cadastro de "+tipo+" será disponibilizado na próxima fase, depois da ligação segura ao Supabase.");
-}
-</script>
-
+<footer>LÉO MARKET ANGOLA © 2026 - Feito em Luanda 🇦🇴</footer>
 </body>
 </html>
