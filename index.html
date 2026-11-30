@@ -239,5 +239,81 @@ function afPartilhar(){
   <h3>Pantufa Rosa</h3>
   <p>14.000 Kz - <b style="color:green">Ganhas 2.000 Kz</b></p>
 </div>
+<!-- CODIGO UNICO - SUPORTE + SISTEMA AF -->
+<style>
+.af-btn{position:absolute;top:10px;right:10px;background:#FFD700;color:#111;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;border:2px solid #111}
+.af-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:10005}
+.af-modal.open{display:flex}
+.af-box{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px;text-align:center}
+.af-box input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;margin:10px 0;font-size:16px}
+.af-box button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;margin-top:8px}
+</style>
+
+<!-- PRODUTO SUPORTE -->
+<div style="background:white;margin:15px;padding:12px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+  <div style="position:relative">
+    <img src="SUPORTE-TELEFONE.jpg" style="width:100%;border-radius:12px">
+    <div class="af-btn" onclick="abrirAF('Suporte Para Telefone','700 Kz')">AF</div>
+  </div>
+  <h3 style="margin:10px 0 5px">Suporte Para Telefone</h3>
+  <p style="margin:0;color:#666">3.000 Kz - <b style="color:green">Ganhas 700 Kz se venderes</b></p>
+  <p style="margin:5px 0 0;color:#666;font-size:13px">📍 Luanda / Palanca - Com direito a entrega</p>
+  <button style="width:100%;padding:12px;background:#FFD700;border:0;border-radius:10px;font-weight:bold;margin-top:10px">PEDIR AGORA - PAGAS AO RECEBER</button>
+</div>
+
+<div class="af-modal" id="afModal">
+  <div class="af-box">
+    <h2 style="margin:0">⭐ Queres ser Afiliado?</h2>
+    <p id="afProduto" style="color:#666">Suporte Para Telefone - Ganhas 700 Kz</p>
+    <div id="afPasso1">
+      <p>✅ Aceitas ser afiliado deste produto?</p>
+      <button style="background:#FFD700" onclick="afAprovar()">ACEITAR</button>
+    </div>
+    <div id="afPasso2" style="display:none">
+      <p style="color:green;font-weight:bold">🎉 Afiliado Aprovado!</p>
+      <p>Mete o teu número de telemóvel:</p>
+      <input id="afTelefone" type="tel" placeholder="Ex: 956 512 369">
+      <button style="background:#111;color:white" onclick="afGerar()">GERAR O MEU CÓDIGO</button>
+    </div>
+    <div id="afPasso3" style="display:none">
+      <p>Teu código é:</p>
+      <h1 id="afCodigo" style="color:#111;background:#FFD700;padding:10px;border-radius:10px">AF-4821</h1>
+      <p id="afLink" style="font-size:12px;word-break:break-all"></p>
+      <button style="background:#25D366;color:white" onclick="afPartilhar()">PARTILHAR LINK AGORA</button>
+    </div>
+    <button style="background:#eee" onclick="document.getElementById('afModal').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+
+<script>
+let afAtual = "";
+function abrirAF(produto, comissao){
+  afAtual = produto;
+  document.getElementById('afProduto').innerText = produto + " - Ganhas " + comissao;
+  document.getElementById('afPasso1').style.display='block';
+  document.getElementById('afPasso2').style.display='none';
+  document.getElementById('afPasso3').style.display='none';
+  document.getElementById('afModal').classList.add('open');
+}
+function afAprovar(){
+  document.getElementById('afPasso1').style.display='none';
+  document.getElementById('afPasso2').style.display='block';
+}
+function afGerar(){
+  let tel = document.getElementById('afTelefone').value;
+  if(tel.length < 9){ alert('Mete um número válido'); return; }
+  let codigo = "AF-" + Math.floor(1000 + Math.random()*9000);
+  localStorage.setItem('meuCodigoAF', codigo);
+  document.getElementById('afCodigo').innerText = codigo;
+  document.getElementById('afLink').innerText = "leomarket.co.ao/?ref=" + codigo + " - Produto: " + afAtual;
+  document.getElementById('afPasso2').style.display='none';
+  document.getElementById('afPasso3').style.display='block';
+}
+function afPartilhar(){
+  let codigo = document.getElementById('afCodigo').innerText;
+  let texto = "Olha esse produto no Leo Market! " + afAtual + " - Pagas só quando receber! Meu código: " + codigo + " https://leomarket.co.ao/?ref=" + codigo;
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto));
+}
+</script>
 </body>
 </html>
