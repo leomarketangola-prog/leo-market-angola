@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16a34a">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Léo Market Angola</title>
@@ -205,6 +207,11 @@ function afPartilhar(){
   let codigo = document.getElementById('afCodigo').innerText;
   let texto = "Olha esse produto no Leo Market! " + afAtual + " - Pagas só quando receber! Meu código: " + codigo + " https://leomarket.co.ao/?ref=" + codigo;
   window.open("https://wa.me/?text=" + encodeURIComponent(texto));
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body>
