@@ -8,15 +8,15 @@
   "theme_color": "#FF6600",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=512&h=512&fit=crop",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=192&h=192&fit=crop",
+      "sizes": "192x192",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
