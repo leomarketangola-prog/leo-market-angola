@@ -78,11 +78,24 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </div>
 <h2 id="produtos">Produtos em Destaque 🔥</h2>
 <div class="grid">
-<div class="card produto" data-cat="fone"><div style="position:relative"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><div class="af-btn" onclick="abrirAF('Fone Bluetooth','1.500 Kz')">AF</div></div><h3>Fone Bluetooth</h3><p>12.500 Kz</p><p style="color:green;font-size:13px;margin:0">Ganhas 1.500 Kz se venderes</p><a href="https://wa.me/244939573096?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a><a class="add" href="#" onclick="add('Fone Bluetooth',12500);return false">+ Adicionar ao Carrinho</a></div>
-<div class="card produto" data-cat="tenis"><div style="position:relative"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div class="af-btn" onclick="abrirAF('Tenis Sport','3.000 Kz')">AF</div></div><h3>Ténis Sport</h3><p>25.000 Kz</p><p style="color:green;font-size:13px;margin:0">Ganhas 3.000 Kz se venderes</p><a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a><a class="add" href="#" onclick="add('Tenis Sport',25000);return false">+ Adicionar ao Carrinho</a></div>
+<div class="card produto" data-cat="fone"><div style="position:relative"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><div class="af-btn" onclick="abrirAF('Fone Bluetooth','1.500 Kz')">AF</div></div><h3>Fone Bluetooth</h3><p>12.500 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a><a class="add" href="#" onclick="add('Fone Bluetooth',12500);return false">+ Adicionar ao Carrinho</a></div>
+<div class="card produto" data-cat="tenis"><div style="position:relative"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div class="af-btn" onclick="abrirAF('Tenis Sport','3.000 Kz')">AF</div></div><h3>Ténis Sport</h3><p>25.000 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a><a class="add" href="#" onclick="add('Tenis Sport',25000);return false">+ Adicionar ao Carrinho</a></div>
 <div class="card produto" data-cat="relogio"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Smart</h3><p>22.000 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a><a class="add" href="#" onclick="add('Relogio Smart',22000);return false">+ Adicionar ao Carrinho</a></div>
-<div class="card produto" data-cat="pantufa"><div style="position:relative"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"><div class="af-btn" onclick="abrirAF('
-<!-- REPÔR BARRA DE BAIXO + SUPORTE -->
+<div class="card produto" data-cat="pantufa"><div style="position:relative"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"><div class="af-btn" onclick="abrirAF('Pantufa Fofa','2.000 Kz')">AF</div></div><h3>Pantufa Fofa</h3><p>14.000 Kz</p><a href="https://wa.me/244956512369?text=Quero%20a%20Pantufa%2014.000Kz">Comprar</a><a class="add" href="#" onclick="add('Pantufa Fofa',14000);return false">+ Adicionar ao Carrinho</a></div>
+</div>
+<div class="pantufa-card">
+<img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80">
+<h2>Pantufa Fofa - 14.000 Kz</h2>
+<p>Super confortavel, quentinha e fofa!</p><p><b>Cores:</b> Preta | Castanha | Branca | Rosa</p>
+<a class="btn-verde" href="https://wa.me/244956512369?text=Quero%20comprar%20a%20Pantufa">Comprar no WhatsApp</a>
+<a class="btn-rosa" href="https://wa.me/244956512369?text=Quero%20ser%20afiliado">Quero ser Afiliado - Ganho 2.000 Kz</a>
+<a class="btn-preto" href="https://wa.me/244956512369?text=Quero%20vender%20no%20Leo%20Market">Quero Vender no Leo Market</a>
+</div>
+<div class="afiliado" id="afiliados">
+<h2>Queres ganhar dinheiro?</h2><p>Vende os produtos do Léo Market e ganha comissão em cada venda. Sem investir nada.<br><br><b>Pantufa:</b> ganhas 2.000 Kz<br><b>Fone:</b> ganhas 1.500 Kz<br><b>Ténis:</b> ganhas 3.000 Kz</p>
+<a href="https://wa.me/244939573096?text=Quero%20ser%20Afiliado%20do%20Leo%20Market">Quero ser Afiliado</a>
+</div>
+<footer>Léo Market Angola © 2026</footer>
 <div class="bottom-nav">
 <a href="#inicio"><span>🏠</span>Início</a>
 <a href="#categorias"><span>📂</span>Categorias</a>
@@ -90,12 +103,109 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <a href="#" onclick="abrirCarrinho();return false"><span>🛒</span>Carrinho <b id="badge" class="badge" style="display:none">0</b></a>
 <a href="#" onclick="abrirPerfil();return false"><span>👤</span>Perfil</a>
 </div>
-
+<div class="modal" id="mCarrinho"><div class="box"><h2>🛒 Teu Carrinho</h2><div id="listaCarrinho">Ainda vazio. Adiciona um produto!</div><p><b>Total: <span id="total">0</span> Kz</b></p><button style="background:#25D366;color:white" onclick="finalizar()">Finalizar no WhatsApp</button><button onclick="fechar()">Fechar</button></div></div>
+<div class="modal" id="mPerfil"><div class="box"><h2>👤 Teu Perfil</h2><p>Nome: <b>Visitante Léo Market</b></p><p>Encomendas: Ainda não tens encomendas.</p><p>Queres falar connosco?</p><button style="background:#25D366;color:white" onclick="location.href='https://wa.me/244939573096?text=Ola%20Leo%20Market,%20sou%20eu'">Falar no WhatsApp</button><button onclick="fechar()">Fechar</button></div></div>
+<script>
+let carrinho=[];
+function filtrar(){var v=document.getElementById('busca').value.toLowerCase();document.querySelectorAll('.produto').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'block':'none'})}
+function cat(t,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.produto').forEach(c=>{c.style.display=(t=='todos'||c.dataset.cat==t)?'block':'none'});document.getElementById('produtos').scrollIntoView()}
+function add(nome,preco){carrinho.push({nome,preco});atualizar();alert(nome+' adicionado!')}
+function atualizar(){let b=document.getElementById('badge');b.style.display=carrinho.length?'block':'none';b.innerText=carrinho.length;let lista=document.getElementById('listaCarrinho');let total=0;lista.innerHTML=carrinho.length?carrinho.map(i=>{total+=i.preco;return '<p>'+i.nome+' - '+i.preco+' Kz</p>'}).join(''):'Ainda vazio. Adiciona um produto!';document.getElementById('total').innerText=total}
+function abrirCarrinho(){atualizar();document.getElementById('mCarrinho').classList.add('open')}
+function abrirPerfil(){document.getElementById('mPerfil').classList.add('open')}
+function fechar(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+function finalizar(){if(!carrinho.length){alert('Carrinho vazio!');return}let msg='Ola Leo Market, quero comprar:%0A'+carrinho.map(i=>i.nome+' - '+i.preco+' Kz').join('%0A');location.href='https://wa.me/244939573096?text='+msg}
+fetch('https://api.countapi.xyz/hit/leomarketangola/visitas').then(r=>r.json()).then(d=>{document.getElementById('contador').innerText=d.value}).catch(()=>{document.getElementById('contador').innerText='100+'})
+</script>
+<style>
+.suporte-btn{position:fixed;bottom:80px;right:15px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:10001}
+.suporte-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:10002}
+.suporte-modal.open{display:flex}
+.suporte-box{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px}
+.suporte-box a{display:block;background:#f5f5f5;padding:14px;border-radius:12px;text-decoration:none;color:#111;font-weight:bold;margin-bottom:10px}
+.suporte-box a b{color:#25D366}
+</style>
 <a class="suporte-btn" href="#" onclick="document.getElementById('suporte').classList.add('open');return false">💬</a>
 <div class="suporte-modal" id="suporte"><div class="suporte-box">
 <h2 style="margin:0 0 15px">💬 Precisas de Ajuda?</h2>
 <a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20preciso%20de%20ajuda">💬 <b>Falar com o suporte</b><br><small>Respondemos rápido no WhatsApp</small></a>
 <a href="https://wa.me/244939573096?text=Como%20posso%20comprar%20no%20Leo%20Market?">🛒 <b>Como comprar</b><br><small>Passo a passo para comprar</small></a>
 <a href="https://wa.me/244939573096?text=Como%20ser%20afiliado%20no%20Leo%20Market?">💰 <b>Como ser afiliado</b><br><small>Ganha 2.000 Kz por venda</small></a>
+<a href="https://wa.me/244939573096?text=Como%20posso%20ser%20socio%20no%20Leo%20Market?">🤝 <b>Como ser sócio</b><br><small>Entra como parceiro do Leo Market</small></a>
+<a href="https://wa.me/244939573096?text=Quero%20vender%20meus%20produtos%20na%20Leo%20Market">🏪 <b>Quero vender meus produtos na Leo Market</b><br><small>Para lojas e empresas</small></a>
 <button onclick="document.getElementById('suporte').classList.remove('open')" style="width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;background:#111;color:white">Fechar</button>
 </div></div>
+<style>
+.admin-link{color:#888;font-size:12px;text-decoration:none}
+.admin-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10003;padding:20px}
+.admin-modal.open{display:flex}
+.admin-box{background:white;width:100%;max-width:350px;border-radius:15px;padding:20px;text-align:center}
+.admin-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:10px 0}
+.admin-box button{width:100%;padding:12px;border:0;border-radius:10px;background:#FF6B00;color:white;font-weight:bold}
+</style>
+<a href="#" class="admin-link" onclick="document.getElementById('adminLogin').classList.add('open');return false">Admin</a>
+<div class="admin-modal" id="adminLogin"><div class="admin-box">
+<h2>👑 Admin Leo Market</h2>
+<p>Só o administrador entra aqui</p>
+<input type="password" id="senhaAdmin" placeholder="Tua senha">
+<button onclick="entrarAdmin()">Entrar</button>
+<button onclick="document.getElementById('adminLogin').classList.remove('open')" style="background:#eee;color:#111;margin-top:10px">Fechar</button>
+<p id="erroAdmin" style="color:red"></p>
+</div></div>
+<script>
+function entrarAdmin(){
+  var senha = document.getElementById('senhaAdmin').value;
+  if(senha === 'Leo939573096'){
+    alert('Bem-vindo, Chefe Léo! 👑');
+    localStorage.setItem('leoAdmin','sim');
+    document.getElementById('adminLogin').classList.remove('open');
+    alert('Painel Admin: Aqui vais ver Encomendas, Vendas e Produtos');
+  } else {
+    document.getElementById('erroAdmin').innerText = 'Senha errada! Tenta de novo.';
+  }
+}
+</script>
+<div style="background:#FFD700;color:#111;text-align:center;padding:12px;font-weight:bold;font-size:14px;position:sticky;top:0;z-index:9999">✅ PAGAS SÓ QUANDO RECEBERES O PRODUTO NA TUA MÃO 🛵</div>
+<div style="background:#111;color:white;text-align:center;padding:8px;font-size:12px">Sem pagamento antecipado • Sem burla • Vês, gostas, pagas</div>
+<div class="af-modal" id="afModal">
+  <div class="af-box">
+    <h2 style="margin:0">⭐ Queres ser Afiliado?</h2>
+    <p id="afProduto" style="color:#666">Pantufa Fofa - Ganhas 2.000 Kz</p>
+    <div id="afPasso1"><p>✅ Aceitas ser afiliado deste produto?</p><button style="background:#FFD700" onclick="afAprovar()">ACEITAR</button></div>
+    <div id="afPasso2" style="display:none"><p style="color:green;font-weight:bold">🎉 Afiliado Aprovado!</p><p>Mete o teu número de telemóvel:</p><input id="afTelefone" type="tel" placeholder="Ex: 956 512 369"><button style="background:#111;color:white" onclick="afGerar()">GERAR O MEU CÓDIGO</button></div>
+    <div id="afPasso3" style="display:none"><p>Teu código é:</p><h1 id="afCodigo" style="color:#111;background:#FFD700;padding:10px;border-radius:10px">AF-000000</h1><p id="afLink" style="font-size:12px;word-break:break-all"></p><button style="background:#25D366;color:white" onclick="afPartilhar()">PARTILHAR LINK AGORA</button></div>
+    <button style="background:#eee" onclick="document.getElementById('afModal').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+<script>
+let afAtual = "";
+function abrirAF(produto, comissao){
+  afAtual = produto;
+  document.getElementById('afProduto').innerText = produto + " - Ganhas " + comissao;
+  document.getElementById('afPasso1').style.display='block';
+  document.getElementById('afPasso2').style.display='none';
+  document.getElementById('afPasso3').style.display='none';
+  document.getElementById('afModal').classList.add('open');
+}
+function afAprovar(){
+  document.getElementById('afPasso1').style.display='none';
+  document.getElementById('afPasso2').style.display='block';
+}
+function afGerar(){
+  let tel = document.getElementById('afTelefone').value.replace(/[^0-9]/g,'');
+  if(tel.length < 9){ alert('Mete um número válido'); return; }
+  let codigo = "AF-" + tel.slice(0,3) + tel.slice(-3);
+  localStorage.setItem('meuCodigoAF', codigo);
+  document.getElementById('afCodigo').innerText = codigo;
+  document.getElementById('afLink').innerText = "leomarket.co.ao/?ref=" + codigo + " - Produto: " + afAtual;
+  document.getElementById('afPasso2').style.display='none';
+  document.getElementById('afPasso3').style.display='block';
+}
+function afPartilhar(){
+  let codigo = document.getElementById('afCodigo').innerText;
+  let texto = "Olha esse produto no Leo Market! " + afAtual + " - Pagas só quando receber! Meu código: " + codigo + " https://leomarket.co.ao/?ref=" + codigo;
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto));
+}
+</script>
+</body>
+</html>
