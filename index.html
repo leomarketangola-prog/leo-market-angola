@@ -6,7 +6,7 @@
 <title>Léo Market Angola</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b;padding-bottom:70px}
 header{background:#111;padding:20px;text-align:center;color:white}
 header h1{margin:0;color:#ff8c00}
 header p{margin:5px 0 0}
@@ -19,25 +19,33 @@ header p{margin:5px 0 0}
 h2{padding:0 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:0 15px 15px}
 .card{background:white;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:15px}
-.card img{width:100%;height:140px;object-fit:cover}
+.card img{width:100%;height:140px;object-fit:cover;display:block}
 .card h3{margin:10px 0 5px;font-size:16px}
 .card p{color:#ff8c00;font-weight:bold;font-size:18px;margin:5px}
 .card a{background:#25D366;color:white;padding:10px;display:block;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold}
+.pantufa-card{background:white;margin:0 15px 15px;border-radius:15px;padding:20px;text-align:center}
+.pantufa-card img{width:100%;border-radius:12px;display:block}
+.btn-verde{display:block;background:#25D366;color:white;padding:15px;border-radius:30px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:350px}
+.btn-rosa{display:block;background:#FF6B9D;color:white;padding:15px 10px;border-radius:30px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:350px;width:100%;line-height:1.4;white-space:normal}
+.btn-preto{display:block;background:#111;color:white;padding:15px;border-radius:30px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:350px}
 .afiliado{margin:15px;background:#111;color:white;padding:25px;border-radius:15px;text-align:center}
 .afiliado a{background:#ff8c00;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 15px;border-top:1px solid #ddd;z-index:9999}
+.bottom-nav a{text-decoration:none;color:#333;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.bottom-nav a span{font-size:20px}
 </style>
 </head>
 <body>
 
-<header><img src="https://github.com/user-attachments/assets/a27efb8d-5565-40da-ab9d-5ce6711974b3" style="width:100%;border-radius:15px;margin-top:10px" alt="Léo Market Angola">
+<header>
 <h1>🦁 LÉO MARKET</h1>
 <p>Marketplace de Angola com vendedores e afiliados</p>
 <p>Entregando em Luanda, Angola</p>
 </header>
 
 <div class="search">
-<input placeholder="O que procuras hoje? Ex: Fone, Lancheira...">
+<input placeholder="O que procuras hoje? Ex: Fone, Pantufa...">
 </div>
 
 <div class="hero">
@@ -48,35 +56,41 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 
 <h2>Produtos em Destaque 🔥</h2>
 <div class="grid">
-
 <div class="card">
 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
 <h3>Fone Bluetooth</h3>
 <p>12.500 Kz</p>
 <a href="https://wa.me/244939573096?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a>
 </div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=500">
-<h3>Lancheira Térmica</h3>
-<p>15.000 Kz</p>
-<a href="https://wa.me/244939573096?text=Quero%20a%20Lancheira%2015.000Kz">Comprar</a>
-</div>
-
 <div class="card">
 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
 <h3>Ténis Sport</h3>
 <p>25.000 Kz</p>
 <a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a>
 </div>
-
 <div class="card">
 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
 <h3>Relógio Smart</h3>
 <p>22.000 Kz</p>
 <a href="https://wa.me/244939573096?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a>
 </div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500">
+<h3>Pantufa Fofa</h3>
+<p>14.000 Kz</p>
+<a href="https://wa.me/244956512369?text=Quero%20a%20Pantufa%2014.000Kz">Comprar</a>
+</div>
+</div>
 
+<div class="pantufa-card">
+<img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80">
+<h2>Pantufa Fofa - 14.000 Kz</h2>
+<p>Super confortavel, quentinha e fofa!</p>
+<p><b>Cores:</b> Preta | Castanha | Branca | Rosa</p>
+<p>Escolhe a tua cor no WhatsApp!</p>
+<a class="btn-verde" href="https://wa.me/244956512369?text=Quero%20comprar%20a%20Pantufa">Comprar no WhatsApp</a>
+<a class="btn-rosa" href="https://wa.me/244956512369?text=Quero%20ser%20afiliado">Quero ser Afiliado - Ganho 2.000 Kz</a>
+<a class="btn-preto" href="https://wa.me/244956512369?text=Quero%20vender%20no%20Leo%20Market">Quero Vender no Leo Market</a>
 </div>
 
 <div class="afiliado">
@@ -85,53 +99,14 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <a href="https://wa.me/244939573096?text=Quero%20ser%20Afiliado%20do%20Leo%20Market">Quero ser Afiliado</a>
 </div>
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leo Market</title>
-</head>
-<body style="margin:0;font-family:Arial;background:#FFF0F5;">
-
-<div style="background:#FF6B9D;color:white;text-align:center;padding:25px;">
-<h1>LEO MARKET</h1>
-<p>As melhores pantufas de Luanda!</p>
-</div>
-
-<div style="text-align:center;background:white;padding:20px;border-radius:15px;margin:20px;margin-bottom:90px;">
-<img src="pantufa.jpg" style="width:100%;border-radius:15px;">
-<h2>Pantufa Fofa - 14.000 Kz</h2>
-<p>Super confortavel, quentinha e fofa!</p>
-<p><b>Cores:</b> Preta | Castanha | Branca | Rosa</p>
-<p>Escolhe a tua cor no WhatsApp!</p>
-<p><b>Preco: 14.000 Kz</b></p>
-<br>
-<a href="https://wa.me/244956512369?text=Quero%20comprar%20a%20Pantufa" style="background:#25D366;color:white;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;">Comprar no WhatsApp</a>
-<br><br><br>
-<a href="https://wa.me/244956512369?text=Quero%20ser%20afiliado" style="background:#FF6B9D;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;">Quero ser Afiliado - Ganho 2.000 Kz</a>
-<br><br>
-<a href="https://wa.me/244956512369?text=Quero%20vender%20no%20Leo%20Market" style="background:black;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;">Quero Vender no Leo Market</a>
-</div>
-
-<a href="https://wa.me/244956512369?text=Ola%20Leo%20Market" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;">WhatsApp</a>
-
-<style>
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 15px;border-top:1px solid #ddd;z-index:9999;font-family:Arial}
-.bottom-nav a{text-decoration:none;color:#333;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:3px}
-.bottom-nav a span{font-size:20px}
-body{padding-bottom:70px}
-</style>
+<footer>Léo Market Angola © 2026</footer>
 
 <div class="bottom-nav">
 <a href="#"><span>🏠</span>Início</a>
 <a href="#"><span>📂</span>Categorias</a>
-<a href="https://wa.me/244956512369?text=Quero%20ser%20Afiliado%20do%20Leo%20Market"><span>💰</span>Afiliados</a>
-<a href="https://wa.me/244956512369?text=Ola%20Leo%20Market,%20quero%20ver%20o%20meu%20carrinho"><span>🛒</span>Carrinho</a>
+<a href="https://wa.me/244939573096?text=Quero%20ser%20Afiliado%20do%20Leo%20Market"><span>💰</span>Afiliados</a>
+<a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20quero%20ver%20o%20meu%20carrinho"><span>🛒</span>Carrinho</a>
 <a href="#"><span>👤</span>Perfil</a>
-</div>
-</body>
-</html>
 </div>
 </body>
 </html>
