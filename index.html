@@ -10,6 +10,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b;padding-bottom:70px}
 header{background:#111;padding:20px;text-align:center;color:white}
+header img{width:100%;max-width:600px;border-radius:15px;display:block;margin:0 auto 15px}
 header h1{margin:0;color:#ff8c00}
 header p{margin:5px 0 0}
 .visitas{background:#222;color:#fff;display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;margin-top:10px}
@@ -50,6 +51,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </head>
 <body id="inicio">
 <header>
+<img src="https://github.com/user-attachments/assets/a27efb8d-5565-40da-ab9d-5ce6711974b3" alt="Léo Market Angola">
 <h1>🦁 LÉO MARKET</h1>
 <p>Marketplace de Angola com vendedores e afiliados</p>
 <p>Entregando em Luanda, Angola</p>
@@ -107,7 +109,6 @@ function abrirCarrinho(){atualizar();document.getElementById('mCarrinho').classL
 function abrirPerfil(){document.getElementById('mPerfil').classList.add('open')}
 function fechar(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
 function finalizar(){if(!carrinho.length){alert('Carrinho vazio!');return}let msg='Ola Leo Market, quero comprar:%0A'+carrinho.map(i=>i.nome+' - '+i.preco+' Kz').join('%0A');location.href='https://wa.me/244939573096?text='+msg}
-// CONTADOR DE VISITAS
 fetch('https://api.countapi.xyz/hit/leomarketangola/visitas').then(r=>r.json()).then(d=>{document.getElementById('contador').innerText=d.value}).catch(()=>{document.getElementById('contador').innerText='100+'})
 </script>
 </body>
