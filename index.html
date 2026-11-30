@@ -4,14 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Léo Market Angola</title>
+<script data-goatcounter="https://leomarket.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#20242b;padding-bottom:70px}
 header{background:#111;padding:20px;text-align:center;color:white}
 header h1{margin:0;color:#ff8c00}
 header p{margin:5px 0 0}
+.visitas{background:#222;color:#fff;display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;margin-top:10px}
 .search{padding:15px}
 .search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 15px 15px}
+.cats button{border:1px solid #ddd;background:white;padding:10px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+.cats button.active{background:#111;color:white}
 .hero{margin:15px;background:#ff8c00;color:white;padding:25px 20px;border-radius:15px}
 .hero h1{font-size:26px;margin:0}
 .hero p{line-height:1.5}
@@ -23,6 +29,7 @@ h2{padding:0 15px}
 .card h3{margin:10px 0 5px;font-size:16px}
 .card p{color:#ff8c00;font-weight:bold;font-size:18px;margin:5px}
 .card a{background:#25D366;color:white;padding:10px;display:block;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold}
+.add{background:#111!important}
 .pantufa-card{background:white;margin:0 15px 15px;border-radius:15px;padding:20px;text-align:center}
 .pantufa-card img{width:100%;border-radius:12px;display:block}
 .btn-verde{display:block;background:#25D366;color:white;padding:15px;border-radius:30px;text-decoration:none;font-weight:bold;margin:12px auto;max-width:350px}
@@ -32,81 +39,76 @@ h2{padding:0 15px}
 .afiliado a{background:#ff8c00;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:10px}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 15px;border-top:1px solid #ddd;z-index:9999}
-.bottom-nav a{text-decoration:none;color:#333;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.bottom-nav a{text-decoration:none;color:#333;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:3px;position:relative}
 .bottom-nav a span{font-size:20px}
+.badge{position:absolute;top:-5px;right:8px;background:red;color:white;font-size:11px;padding:2px 6px;border-radius:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:10000}
+.modal.open{display:flex}
+.box{background:white;width:100%;max-height:80vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+.box button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;margin-top:10px}
 </style>
 </head>
-<body>
-
+<body id="inicio">
 <header>
 <h1>🦁 LÉO MARKET</h1>
 <p>Marketplace de Angola com vendedores e afiliados</p>
 <p>Entregando em Luanda, Angola</p>
+<div class="visitas">👀 <span id="contador">...</span> pessoas já visitaram</div>
 </header>
-
-<div class="search">
-<input placeholder="O que procuras hoje? Ex: Fone, Pantufa...">
+<div class="search"><input id="busca" onkeyup="filtrar()" placeholder="O que procuras hoje? Ex: Fone, Pantufa..."></div>
+<div class="cats" id="categorias">
+<button class="active" onclick="cat('todos',this)">Todos</button>
+<button onclick="cat('pantufa',this)">🧸 Pantufas</button>
+<button onclick="cat('fone',this)">🎧 Fones</button>
+<button onclick="cat('tenis',this)">👟 Ténis</button>
+<button onclick="cat('relogio',this)">⌚ Relógios</button>
 </div>
-
 <div class="hero">
 <h1>Tudo para Luanda num só lugar</h1>
 <p>Compra rápido, paga no WhatsApp e recebe em casa. Sem complicação.</p>
 <a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20quero%20comprar">Comprar Agora</a>
 </div>
-
-<h2>Produtos em Destaque 🔥</h2>
+<h2 id="produtos">Produtos em Destaque 🔥</h2>
 <div class="grid">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
-<h3>Fone Bluetooth</h3>
-<p>12.500 Kz</p>
-<a href="https://wa.me/244939573096?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a>
+<div class="card produto" data-cat="fone"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><h3>Fone Bluetooth</h3><p>12.500 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Fone%20Bluetooth%2012.500Kz">Comprar</a><a class="add" href="#" onclick="add('Fone Bluetooth',12500);return false">+ Adicionar ao Carrinho</a></div>
+<div class="card produto" data-cat="tenis"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Ténis Sport</h3><p>25.000 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a><a class="add" href="#" onclick="add('Tenis Sport',25000);return false">+ Adicionar ao Carrinho</a></div>
+<div class="card produto" data-cat="relogio"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Smart</h3><p>22.000 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a><a class="add" href="#" onclick="add('Relogio Smart',22000);return false">+ Adicionar ao Carrinho</a></div>
+<div class="card produto" data-cat="pantufa"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"><h3>Pantufa Fofa</h3><p>14.000 Kz</p><a href="https://wa.me/244956512369?text=Quero%20a%20Pantufa%2014.000Kz">Comprar</a><a class="add" href="#" onclick="add('Pantufa Fofa',14000);return false">+ Adicionar ao Carrinho</a></div>
 </div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
-<h3>Ténis Sport</h3>
-<p>25.000 Kz</p>
-<a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
-<h3>Relógio Smart</h3>
-<p>22.000 Kz</p>
-<a href="https://wa.me/244939573096?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500">
-<h3>Pantufa Fofa</h3>
-<p>14.000 Kz</p>
-<a href="https://wa.me/244956512369?text=Quero%20a%20Pantufa%2014.000Kz">Comprar</a>
-</div>
-</div>
-
 <div class="pantufa-card">
 <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80">
 <h2>Pantufa Fofa - 14.000 Kz</h2>
-<p>Super confortavel, quentinha e fofa!</p>
-<p><b>Cores:</b> Preta | Castanha | Branca | Rosa</p>
-<p>Escolhe a tua cor no WhatsApp!</p>
+<p>Super confortavel, quentinha e fofa!</p><p><b>Cores:</b> Preta | Castanha | Branca | Rosa</p>
 <a class="btn-verde" href="https://wa.me/244956512369?text=Quero%20comprar%20a%20Pantufa">Comprar no WhatsApp</a>
 <a class="btn-rosa" href="https://wa.me/244956512369?text=Quero%20ser%20afiliado">Quero ser Afiliado - Ganho 2.000 Kz</a>
 <a class="btn-preto" href="https://wa.me/244956512369?text=Quero%20vender%20no%20Leo%20Market">Quero Vender no Leo Market</a>
 </div>
-
-<div class="afiliado">
-<h2>Queres ganhar dinheiro?</h2>
-<p>Vende os produtos do Léo Market e ganha comissão em cada venda. Sem investir nada.</p>
+<div class="afiliado" id="afiliados">
+<h2>Queres ganhar dinheiro?</h2><p>Vende os produtos do Léo Market e ganha comissão em cada venda. Sem investir nada.<br><br><b>Pantufa:</b> ganhas 2.000 Kz<br><b>Fone:</b> ganhas 1.500 Kz<br><b>Ténis:</b> ganhas 3.000 Kz</p>
 <a href="https://wa.me/244939573096?text=Quero%20ser%20Afiliado%20do%20Leo%20Market">Quero ser Afiliado</a>
 </div>
-
 <footer>Léo Market Angola © 2026</footer>
-
 <div class="bottom-nav">
-<a href="#"><span>🏠</span>Início</a>
-<a href="#"><span>📂</span>Categorias</a>
-<a href="https://wa.me/244939573096?text=Quero%20ser%20Afiliado%20do%20Leo%20Market"><span>💰</span>Afiliados</a>
-<a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20quero%20ver%20o%20meu%20carrinho"><span>🛒</span>Carrinho</a>
-<a href="#"><span>👤</span>Perfil</a>
+<a href="#inicio"><span>🏠</span>Início</a>
+<a href="#categorias"><span>📂</span>Categorias</a>
+<a href="#afiliados"><span>💰</span>Afiliados</a>
+<a href="#" onclick="abrirCarrinho();return false"><span>🛒</span>Carrinho <b id="badge" class="badge" style="display:none">0</b></a>
+<a href="#" onclick="abrirPerfil();return false"><span>👤</span>Perfil</a>
 </div>
+<div class="modal" id="mCarrinho"><div class="box"><h2>🛒 Teu Carrinho</h2><div id="listaCarrinho">Ainda vazio. Adiciona um produto!</div><p><b>Total: <span id="total">0</span> Kz</b></p><button style="background:#25D366;color:white" onclick="finalizar()">Finalizar no WhatsApp</button><button onclick="fechar()">Fechar</button></div></div>
+<div class="modal" id="mPerfil"><div class="box"><h2>👤 Teu Perfil</h2><p>Nome: <b>Visitante Léo Market</b></p><p>Encomendas: Ainda não tens encomendas.</p><p>Queres falar connosco?</p><button style="background:#25D366;color:white" onclick="location.href='https://wa.me/244939573096?text=Ola%20Leo%20Market,%20sou%20eu'">Falar no WhatsApp</button><button onclick="fechar()">Fechar</button></div></div>
+<script>
+let carrinho=[];
+function filtrar(){var v=document.getElementById('busca').value.toLowerCase();document.querySelectorAll('.produto').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'block':'none'})}
+function cat(t,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.produto').forEach(c=>{c.style.display=(t=='todos'||c.dataset.cat==t)?'block':'none'});document.getElementById('produtos').scrollIntoView()}
+function add(nome,preco){carrinho.push({nome,preco});atualizar();alert(nome+' adicionado!')}
+function atualizar(){let b=document.getElementById('badge');b.style.display=carrinho.length?'block':'none';b.innerText=carrinho.length;let lista=document.getElementById('listaCarrinho');let total=0;lista.innerHTML=carrinho.length?carrinho.map(i=>{total+=i.preco;return '<p>'+i.nome+' - '+i.preco+' Kz</p>'}).join(''):'Ainda vazio. Adiciona um produto!';document.getElementById('total').innerText=total}
+function abrirCarrinho(){atualizar();document.getElementById('mCarrinho').classList.add('open')}
+function abrirPerfil(){document.getElementById('mPerfil').classList.add('open')}
+function fechar(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+function finalizar(){if(!carrinho.length){alert('Carrinho vazio!');return}let msg='Ola Leo Market, quero comprar:%0A'+carrinho.map(i=>i.nome+' - '+i.preco+' Kz').join('%0A');location.href='https://wa.me/244939573096?text='+msg}
+// CONTADOR DE VISITAS
+fetch('https://api.countapi.xyz/hit/leomarketangola/visitas').then(r=>r.json()).then(d=>{document.getElementById('contador').innerText=d.value}).catch(()=>{document.getElementById('contador').innerText='100+'})
+</script>
 </body>
 </html>
