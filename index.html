@@ -130,5 +130,36 @@ fetch('https://api.countapi.xyz/hit/leomarketangola/visitas').then(r=>r.json()).
 <a href="https://wa.me/244939573096?text=Quero%20vender%20meus%20produtos%20na%20Leo%20Market">🏪 <b>Quero vender meus produtos na Leo Market</b><br><small>Para lojas e empresas</small></a>
 <button onclick="document.getElementById('suporte').classList.remove('open')" style="width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;background:#111;color:white">Fechar</button>
 </div></div>
+<!-- ADMIN LOGIN -->
+<style>
+.admin-link{color:#888;font-size:12px;text-decoration:none}
+.admin-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10003;padding:20px}
+.admin-modal.open{display:flex}
+.admin-box{background:white;width:100%;max-width:350px;border-radius:15px;padding:20px;text-align:center}
+.admin-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:10px 0}
+.admin-box button{width:100%;padding:12px;border:0;border-radius:10px;background:#FF6B00;color:white;font-weight:bold}
+</style>
+<a href="#" class="admin-link" onclick="document.getElementById('adminLogin').classList.add('open');return false">Admin</a>
+<div class="admin-modal" id="adminLogin"><div class="admin-box">
+<h2>👑 Admin Leo Market</h2>
+<p>Só o administrador entra aqui</p>
+<input type="password" id="senhaAdmin" placeholder="Tua senha">
+<button onclick="entrarAdmin()">Entrar</button>
+<button onclick="document.getElementById('adminLogin').classList.remove('open')" style="background:#eee;color:#111;margin-top:10px">Fechar</button>
+<p id="erroAdmin" style="color:red"></p>
+</div></div>
+<script>
+function entrarAdmin(){
+  var senha = document.getElementById('senhaAdmin').value;
+  if(senha === 'Leo939573096'){
+    alert('Bem-vindo, Chefe Léo! 👑');
+    localStorage.setItem('leoAdmin','sim');
+    document.getElementById('adminLogin').classList.remove('open');
+    alert('Painel Admin: Aqui vais ver Encomendas, Vendas e Produtos');
+  } else {
+    document.getElementById('erroAdmin').innerText = 'Senha errada! Tenta de novo.';
+  }
+}
+</script>
 </body>
 </html>
