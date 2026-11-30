@@ -111,5 +111,24 @@ function fechar(){document.querySelectorAll('.modal').forEach(m=>m.classList.rem
 function finalizar(){if(!carrinho.length){alert('Carrinho vazio!');return}let msg='Ola Leo Market, quero comprar:%0A'+carrinho.map(i=>i.nome+' - '+i.preco+' Kz').join('%0A');location.href='https://wa.me/244939573096?text='+msg}
 fetch('https://api.countapi.xyz/hit/leomarketangola/visitas').then(r=>r.json()).then(d=>{document.getElementById('contador').innerText=d.value}).catch(()=>{document.getElementById('contador').innerText='100+'})
 </script>
+<!-- BOTAO DE SUPORTE -->
+<style>
+.suporte-btn{position:fixed;bottom:80px;right:15px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:10001}
+.suporte-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:10002}
+.suporte-modal.open{display:flex}
+.suporte-box{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px}
+.suporte-box a{display:block;background:#f5f5f5;padding:14px;border-radius:12px;text-decoration:none;color:#111;font-weight:bold;margin-bottom:10px}
+.suporte-box a b{color:#25D366}
+</style>
+<a class="suporte-btn" href="#" onclick="document.getElementById('suporte').classList.add('open');return false">💬</a>
+<div class="suporte-modal" id="suporte"><div class="suporte-box">
+<h2 style="margin:0 0 15px">💬 Precisas de Ajuda?</h2>
+<a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20preciso%20de%20ajuda">💬 <b>Falar com o suporte</b><br><small>Respondemos rápido no WhatsApp</small></a>
+<a href="https://wa.me/244939573096?text=Como%20posso%20comprar%20no%20Leo%20Market?">🛒 <b>Como comprar</b><br><small>Passo a passo para comprar</small></a>
+<a href="https://wa.me/244939573096?text=Como%20ser%20afiliado%20no%20Leo%20Market?">💰 <b>Como ser afiliado</b><br><small>Ganha 2.000 Kz por venda</small></a>
+<a href="https://wa.me/244939573096?text=Como%20posso%20ser%20socio%20no%20Leo%20Market?">🤝 <b>Como ser sócio</b><br><small>Entra como parceiro do Leo Market</small></a>
+<a href="https://wa.me/244939573096?text=Quero%20vender%20meus%20produtos%20na%20Leo%20Market">🏪 <b>Quero vender meus produtos na Leo Market</b><br><small>Para lojas e empresas</small></a>
+<button onclick="document.getElementById('suporte').classList.remove('open')" style="width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;background:#111;color:white">Fechar</button>
+</div></div>
 </body>
 </html>
