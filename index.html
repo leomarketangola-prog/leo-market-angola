@@ -82,3 +82,20 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <div class="card produto" data-cat="tenis"><div style="position:relative"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div class="af-btn" onclick="abrirAF('Tenis Sport','3.000 Kz')">AF</div></div><h3>Ténis Sport</h3><p>25.000 Kz</p><p style="color:green;font-size:13px;margin:0">Ganhas 3.000 Kz se venderes</p><a href="https://wa.me/244939573096?text=Quero%20o%20Tenis%2025.000Kz">Comprar</a><a class="add" href="#" onclick="add('Tenis Sport',25000);return false">+ Adicionar ao Carrinho</a></div>
 <div class="card produto" data-cat="relogio"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Smart</h3><p>22.000 Kz</p><a href="https://wa.me/244939573096?text=Quero%20o%20Relogio%2022.000Kz">Comprar</a><a class="add" href="#" onclick="add('Relogio Smart',22000);return false">+ Adicionar ao Carrinho</a></div>
 <div class="card produto" data-cat="pantufa"><div style="position:relative"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"><div class="af-btn" onclick="abrirAF('
+<!-- REPÔR BARRA DE BAIXO + SUPORTE -->
+<div class="bottom-nav">
+<a href="#inicio"><span>🏠</span>Início</a>
+<a href="#categorias"><span>📂</span>Categorias</a>
+<a href="#afiliados"><span>💰</span>Afiliados</a>
+<a href="#" onclick="abrirCarrinho();return false"><span>🛒</span>Carrinho <b id="badge" class="badge" style="display:none">0</b></a>
+<a href="#" onclick="abrirPerfil();return false"><span>👤</span>Perfil</a>
+</div>
+
+<a class="suporte-btn" href="#" onclick="document.getElementById('suporte').classList.add('open');return false">💬</a>
+<div class="suporte-modal" id="suporte"><div class="suporte-box">
+<h2 style="margin:0 0 15px">💬 Precisas de Ajuda?</h2>
+<a href="https://wa.me/244939573096?text=Ola%20Leo%20Market,%20preciso%20de%20ajuda">💬 <b>Falar com o suporte</b><br><small>Respondemos rápido no WhatsApp</small></a>
+<a href="https://wa.me/244939573096?text=Como%20posso%20comprar%20no%20Leo%20Market?">🛒 <b>Como comprar</b><br><small>Passo a passo para comprar</small></a>
+<a href="https://wa.me/244939573096?text=Como%20ser%20afiliado%20no%20Leo%20Market?">💰 <b>Como ser afiliado</b><br><small>Ganha 2.000 Kz por venda</small></a>
+<button onclick="document.getElementById('suporte').classList.remove('open')" style="width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;background:#111;color:white">Fechar</button>
+</div></div>
