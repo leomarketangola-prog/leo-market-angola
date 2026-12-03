@@ -272,5 +272,67 @@ if ('serviceWorker' in navigator) {
 <a href="https://wa.me/244956512369?text=Quero%20comprar%20no%20Leo%20Market" style="display:inline-block;background:#25D366;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold">Quero comprar também →</a>
 </div>
 </div>
-</body>
+</body><!-- INICIO - CATEGORIAS LEO MARKET - COLAR NA LINHA 275, ANTES DO </body> -->
+<style>
+.catsLeo{display:flex;gap:12px;overflow-x:auto;padding:10px 15px;scrollbar-width:none}
+.catsLeo::-webkit-scrollbar{display:none}
+.catLeo{min-width:75px;text-align:center;cursor:pointer;background:white;border-radius:15px;padding:10px 5px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border:2px solid transparent;flex-shrink:0}
+.catLeo span{font-size:28px;display:block}
+.catLeo p{margin:5px 0 0;font-size:12px;font-weight:bold;color:#111}
+.catLeo.active{background:#ff8c00}
+.catLeo.active p{color:white}
+.catLeo.welcome{background:#111}
+.catLeo.welcome p{color:white}
+.popupLeo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;justify-content:center;align-items:center;padding:20px}
+.popupBoxLeo{background:white;border-radius:20px;padding:25px;max-width:400px;width:100%;text-align:center}
+.popupBoxLeo button{background:#ff8c00;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;margin:5px;cursor:pointer;width:100%}
+.popupBoxLeo button.outline{background:white;color:#ff8c00;border:2px solid #ff8c00}
+</style>
+
+<div id="categoriasLeo">
+<h2 style="padding:0 15px">Categorias da Léo Market</h2>
+<div class="catsLeo" id="listaCatsLeo">
+  <div class="catLeo active" onclick="filtrarCatLeo(this,'todos')"><span>🛍️</span><p>Todos</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'telefone')"><span>📱</span><p>Telefone</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'moda')"><span>👗</span><p>Moda & Roupa</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'beleza')"><span>💄</span><p>Beleza</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'acessorios')"><span>⌚</span><p>Acessórios</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'maquinas')"><span>⚙️</span><p>Máquinas</p></div>
+  <div class="catLeo" onclick="filtrarCatLeo(this,'casa')"><span>🏠</span><p>Casa</p></div>
+  <div class="catLeo welcome" onclick="document.getElementById('popupBoasVindasLeo').style.display='flex'"><span>💬</span><p>Boas-Vindas</p></div>
+</div>
+</div>
+
+<div id="popupBoasVindasLeo" class="popupLeo" onclick="this.style.display='none'">
+  <div class="popupBoxLeo" onclick="event.stopPropagation()">
+    <h2>🦁 Bem-vindo à Léo Market</h2>
+    <p>Bem-vindo ao maior shopping online de Angola. Aqui encontras de tudo: telefone, roupa, beleza, cabelo, acessórios, máquinas, eletrodomésticos, casa e muito mais. Tudo com entrega rápida e pagamento seguro.</p>
+    <p><b>És vendedor?</b> Coloca os teus produtos e vende para toda Angola, sem loja física, sem stress.</p>
+    <p><b>Não tens produto?</b> Ganha como afiliado. Partilha os produtos e ganha comissão em cada venda.</p>
+    <p><b>Léo Market. Se existe, está aqui.</b></p>
+    <button onclick="document.getElementById('popupBoasVindasLeo').style.display='none'">Começar a Comprar</button>
+    <button class="outline" onclick="document.getElementById('popupBoasVindasLeo').style.display='none'">Quero Vender</button>
+  </div>
+</div>
+
+<script>
+function filtrarCatLeo(el, categoria){
+  document.querySelectorAll('#listaCatsLeo .catLeo').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('[data-categoria]').forEach(prod => {
+    if(categoria === 'todos' || prod.getAttribute('data-categoria') === categoria){
+      prod.style.display = '';
+    } else {
+      prod.style.display = 'none';
+    }
+  });
+}
+// Isto mete as categorias no sítio certo sozinho, mesmo colando no fim
+(function(){
+  var cats = document.getElementById('categoriasLeo');
+  var pesquisa = document.querySelector('.search');
+  if(pesquisa && cats){ pesquisa.after(cats); }
+})();
+</script>
+<!-- FIM - CATEGORIAS LEO MARKET -->
 </html>
