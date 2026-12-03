@@ -335,5 +335,17 @@ function filtrarCatLeo(el, categoria){
 })();
 </script>
 <!-- FIM - CATEGORIAS LEO MARKET -->
+<!-- LEO MARKET - CODIGO UNICO FINAL - COLAR ANTES DO </body> -->
+<style>#bannerRefLeo{display:none;background:#111;color:#fff;padding:12px;text-align:center;font-weight:bold;position:sticky;top:0;z-index:9999}#bannerRefLeo span{color:#ff8c00}.btnComprarLeo,.btnLinkLeo{display:block;width:100%;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px;border:none;text-align:center}.btnComprarLeo{background:#ff8c00;color:#fff}.btnLinkLeo{background:#fff;color:#ff8c00;border:2px solid #ff8c00}</style>
+<div id="bannerRefLeo">👋 Vieste pelo afiliado <span id="refTextoLeo"></span></div>
+<script>
+var BASE_LEO='https://leomarketangola-prog.github.io/leo-market-angola/';
+(function(){var p=new URLSearchParams(window.location.search);var ref=p.get('ref');var produto=p.get('produto');if(ref){localStorage.setItem('leo_ref',ref);var b=document.getElementById('bannerRefLeo');var t=document.getElementById('refTextoLeo');if(b&&t){b.style.display='block';t.textContent=ref;}}if(produto){setTimeout(function(){var el=document.querySelector('[data-id-produto="'+produto+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid #ff8c00';}},1000);}})();
+function gerarLinkUniversalLeo(codigoAfiliado,idProduto,nomeProduto){var link=BASE_LEO+'?ref='+codigoAfiliado+'&produto='+idProduto;var texto='Olha esse produto no Leo Market! '+nomeProduto+' - Pagas só quando receber! Quero ver o produto 👉 '+link+' Meu código: '+codigoAfiliado;navigator.clipboard.writeText(texto).then(function(){alert('Link copiado! Agora cola no WhatsApp');});return link;}
+function comprarUniversalLeo(nomeProduto,preco){var ref=localStorage.getItem('leo_ref')||'DIRETO';var msg='Olá Léo Market, quero comprar o produto: '+nomeProduto+' - '+preco+'. Pagas só quando receber!'+'%0A%0A---%0ACliente entrou com a referência: '+ref+'%0ACliente veio pelo afiliado: '+ref;window.open('https://wa.me/244956512369?text='+msg,'_blank');}
+function ativarTodosProdutosLeo(){document.querySelectorAll('[data-id-produto]').forEach(function(card){if(card.querySelector('.btnComprarLeo'))return;var id=card.getAttribute('data-id-produto');var nome=card.getAttribute('data-nome')||'Produto Léo Market';var preco=card.getAttribute('data-preco')||'';var btnC=document.createElement('button');btnC.className='btnComprarLeo';btnC.textContent='COMPRAR - Pagas só quando receber';btnC.onclick=function(){comprarUniversalLeo(nome,preco);};var btnL=document.createElement('button');btnL.className='btnLinkLeo';btnL.textContent='🔗 Gerar Meu Link Deste Produto';btnL.onclick=function(){var codigo=prompt('Qual é o teu código de afiliado? Ex: AF-939096');if(codigo)gerarLinkUniversalLeo(codigo,id,nome);};card.appendChild(btnC);card.appendChild(btnL);});}
+document.addEventListener('DOMContentLoaded',ativarTodosProdutosLeo);setTimeout(ativarTodosProdutosLeo,2000);
+</script>
+<!-- FIM CODIGO UNICO -->
 </body>
 </html>
